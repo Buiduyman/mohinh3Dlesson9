@@ -1,0 +1,1603 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MATH 9 – LESSON 9: Simplifying Expressions Containing Square Roots (3D Interactive)</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Three.js r128 & OrbitControls -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+
+    <style>
+        body {
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            background-color: #f1f5f9;
+            color: #0f172a;
+        }
+        .font-mono-math {
+            font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+        }
+        /* Custom Scrollbar */
+        .custom-scroll::-webkit-scrollbar {
+            width: 6px;
+        }
+        .custom-scroll::-webkit-scrollbar-track {
+            background: #f1f5f9;
+            border-radius: 9999px;
+        }
+        .custom-scroll::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 9999px;
+        }
+        .custom-scroll::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
+        /* Active Speaking Animation */
+        @keyframes pulseSpeak {
+            0%, 100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(37, 99, 235, 0.5); }
+            50% { transform: scale(1.05); box-shadow: 0 0 0 6px rgba(37, 99, 235, 0); }
+        }
+        .speaking-now {
+            animation: pulseSpeak 1s infinite;
+            background-color: #2563eb !important;
+            color: #ffffff !important;
+            border-color: #1d4ed8 !important;
+        }
+        /* Vietnamese Translation Visibility Toggle */
+        body.hide-vi .vi-text {
+            display: none !important;
+        }
+    </style>
+</head>
+<body class="w-screen h-screen overflow-hidden flex flex-col select-none">
+
+    <!-- TOP HEADER BAR -->
+    <header class="bg-white border-b border-slate-200 px-3 sm:px-5 py-2.5 flex flex-wrap items-center justify-between gap-2 z-30 shrink-0 shadow-sm">
+        <!-- Lesson Identity -->
+        <div class="flex items-center gap-3 min-w-0">
+            <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-amber-500 via-sky-500 to-emerald-500 text-white flex items-center justify-center font-extrabold text-base shadow-sm shrink-0">
+                √x
+            </div>
+            <div class="min-w-0">
+                <div class="flex items-center gap-2">
+                    <span class="text-[10px] font-extrabold uppercase tracking-wider px-2 py-0.5 rounded-full bg-indigo-100 text-indigo-700 border border-indigo-200">
+                        Math 9 • Lesson 9
+                    </span>
+                    <button onclick="speakEnglish('Math 9, Lesson 9: Simplifying Expressions Containing Square Roots.', this)" title="Listen to Lesson Title (English Only)" class="px-2 py-0.5 rounded-full bg-blue-50 hover:bg-blue-600 text-blue-700 hover:text-white text-[11px] font-bold border border-blue-200 transition">
+                        🔊 Read Title
+                    </button>
+                </div>
+                <h1 class="text-xs sm:text-sm md:text-base font-extrabold text-slate-900 truncate mt-0.5">
+                    MATH 9 – LESSON 9: SIMPLIFYING EXPRESSIONS CONTAINING SQUARE ROOTS
+                </h1>
+                <p class="vi-text text-[11px] font-semibold text-indigo-600 truncate">
+                    BÀI 9: BIẾN ĐỔI ĐƠN GIẢN VÀ RÚT GỌN BIỂU THỨC CHỨA CĂN THỨC BẬC HAI
+                </p>
+            </div>
+        </div>
+
+        <!-- Global Controls: Bilingual Toggle & English-Only Audio Bar -->
+        <div class="flex flex-wrap items-center gap-1.5">
+            <!-- Bilingual Display Toggle -->
+            <div class="flex items-center bg-slate-100 p-1 rounded-xl border border-slate-200" role="group" aria-label="Language Display Mode">
+                <button id="btn-lang-en" onclick="setVietnameseVisible(false)" class="px-2.5 py-1 rounded-lg text-xs font-bold transition text-slate-600 hover:text-slate-900">
+                    🇬🇧 English Only
+                </button>
+                <button id="btn-lang-envi" onclick="setVietnameseVisible(true)" class="px-2.5 py-1 rounded-lg text-xs font-bold transition bg-indigo-600 text-white shadow-xs">
+                    🇻🇳 EN + VI Dịch
+                </button>
+            </div>
+
+            <!-- Auto-Speak on 3D Click -->
+            <button id="btn-autospeak" onclick="toggleAutoSpeak()" class="px-2.5 py-1.5 rounded-xl bg-emerald-50 text-emerald-700 border border-emerald-200 hover:bg-emerald-100 text-xs font-bold transition">
+                🔊 Auto-Read EN: ON
+            </button>
+
+            <!-- English Speech Rate -->
+            <button id="btn-speed" onclick="toggleSpeechRate()" class="px-2.5 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-xs font-bold text-slate-700 border border-slate-200 transition">
+                1.0x Normal
+            </button>
+
+            <!-- Stop Speech -->
+            <button onclick="stopSpeech()" class="px-2.5 py-1.5 rounded-xl bg-rose-50 text-rose-600 border border-rose-200 hover:bg-rose-600 hover:text-white text-xs font-bold transition">
+                ⏹ Stop
+            </button>
+        </div>
+    </header>
+
+    <!-- MAIN 2-COLUMN WORKSPACE: 62% LEFT (3D STAGE) + 38% RIGHT (STUDY & LAB PANEL) -->
+    <main class="flex-1 flex flex-col lg:flex-row overflow-hidden">
+
+        <!-- LEFT COLUMN (62%): INTERACTIVE 3D STAGE -->
+        <section id="stage-wrapper" class="relative w-full lg:w-[62%] h-[46vh] lg:h-full bg-slate-100 overflow-hidden shrink-0 border-b lg:border-b-0 lg:border-r border-slate-200">
+            <!-- Three.js Canvas Mount -->
+            <div id="canvas-container" class="w-full h-full"></div>
+
+            <!-- Top-Left Interaction Hint -->
+            <div class="absolute top-3 left-3 z-20 bg-white/90 backdrop-blur-md border border-slate-200 rounded-xl px-3 py-1.5 text-[11px] font-semibold text-slate-600 shadow-sm pointer-events-none">
+                <span>🖱️ Drag to rotate • Scroll to zoom • Click any 3D station or central √ core</span>
+                <span class="vi-text block text-indigo-600">Kéo chuột xoay 360° • Cuộn phóng to • Bấm vào trạm 3D để nghe đọc tiếng Anh</span>
+            </div>
+
+            <!-- Top-Right Reset Camera Button -->
+            <button onclick="focusStation('overview')" class="absolute top-3 right-3 z-20 bg-white/95 hover:bg-blue-600 text-slate-800 hover:text-white border border-slate-200 rounded-xl px-3 py-2 text-xs font-bold shadow-sm transition">
+                🏠 Overview 3D
+            </button>
+
+            <!-- Bottom Floating Station Selector Bar -->
+            <div class="absolute bottom-3 left-3 right-3 z-20 flex justify-center pointer-events-none">
+                <div class="bg-white/95 backdrop-blur-md border border-slate-200 rounded-2xl p-1.5 shadow-lg flex items-center gap-1 overflow-x-auto max-w-full pointer-events-auto">
+                    <button onclick="focusStation('overview')" data-nav="overview" class="nav-btn px-3 py-1.5 rounded-xl text-xs font-bold whitespace-nowrap transition bg-slate-900 text-white">
+                        √ Core Overview
+                    </button>
+                    <button onclick="focusStation('factor')" data-nav="factor" class="nav-btn px-3 py-1.5 rounded-xl text-xs font-bold whitespace-nowrap transition text-slate-700 hover:bg-orange-50 flex items-center gap-1.5">
+                        <span class="w-2.5 h-2.5 rounded-full bg-orange-500"></span>
+                        <span>1. Factor Out / In</span>
+                    </button>
+                    <button onclick="focusStation('rationalise')" data-nav="rationalise" class="nav-btn px-3 py-1.5 rounded-xl text-xs font-bold whitespace-nowrap transition text-slate-700 hover:bg-sky-50 flex items-center gap-1.5">
+                        <span class="w-2.5 h-2.5 rounded-full bg-sky-500"></span>
+                        <span>2. Clear &amp; Rationalise</span>
+                    </button>
+                    <button onclick="focusStation('simplify')" data-nav="simplify" class="nav-btn px-3 py-1.5 rounded-xl text-xs font-bold whitespace-nowrap transition text-slate-700 hover:bg-emerald-50 flex items-center gap-1.5">
+                        <span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span>
+                        <span>3. Simplify Radicals</span>
+                    </button>
+                    <button onclick="focusStation('conjugate')" data-nav="conjugate" class="nav-btn px-3 py-1.5 rounded-xl text-xs font-bold whitespace-nowrap transition text-slate-700 hover:bg-purple-50 flex items-center gap-1.5">
+                        <span class="w-2.5 h-2.5 rounded-full bg-purple-500"></span>
+                        <span>4. Conjugate Pairs</span>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- RIGHT COLUMN (38%): STUDY & INTERACTIVE LAB PANEL -->
+        <aside class="w-full lg:w-[38%] flex-1 lg:h-full bg-white flex flex-col overflow-hidden">
+            <!-- 3 Clean Navigation Tabs -->
+            <div class="p-2.5 border-b border-slate-200 bg-slate-50 flex items-center gap-1.5 shrink-0">
+                <button onclick="switchTab('mindmap')" id="tab-mindmap" class="flex-1 py-2 px-2 rounded-xl text-xs font-bold transition bg-indigo-600 text-white shadow-xs">
+                    📘 Sơ đồ &amp; Kiến thức
+                </button>
+                <button onclick="switchTab('vocab')" id="tab-vocab" class="flex-1 py-2 px-2 rounded-xl text-xs font-bold transition text-slate-600 hover:bg-slate-200/70">
+                    🔤 Từ vựng (8 từ)
+                </button>
+                <button onclick="switchTab('lab')" id="tab-lab" class="flex-1 py-2 px-2 rounded-xl text-xs font-bold transition text-slate-600 hover:bg-slate-200/70">
+                    🧪 Mô phỏng 3D
+                </button>
+            </div>
+
+            <!-- Scrollable Panel Content -->
+            <div id="panel-body" class="flex-1 overflow-y-auto custom-scroll p-4 space-y-3.5 bg-slate-50/50">
+                <!-- Populated dynamically via JavaScript -->
+            </div>
+
+            <!-- English-Only Audio Status Bar -->
+            <div class="px-4 py-2 bg-slate-900 text-white text-xs flex items-center justify-between shrink-0">
+                <div class="flex items-center gap-2 truncate">
+                    <span id="audio-dot" class="w-2 h-2 rounded-full bg-emerald-400 shrink-0"></span>
+                    <span id="audio-status" class="truncate text-slate-300">English Speech Ready • Click any 3D station or 🔊 button</span>
+                </div>
+                <button onclick="stopSpeech()" class="text-slate-400 hover:text-rose-400 ml-2 font-bold shrink-0">
+                    ⏹ Stop
+                </button>
+            </div>
+        </aside>
+    </main>
+
+    <script>
+        // =========================================================================
+        // 1. LESSON 9 CURRICULUM DATA (VERIFIED FROM ALL 3 REFERENCE POSTERS)
+        // =========================================================================
+        const LESSON9_DATA = {
+            stations: {
+                overview: {
+                    id: 'overview',
+                    badge: 'Math 9 • Lesson 9 Overview',
+                    badgeCls: 'bg-indigo-100 text-indigo-700',
+                    titleEn: 'Simplifying Expressions Containing Square Roots',
+                    titleVi: 'Biến đổi đơn giản và rút gọn biểu thức chứa căn thức bậc hai',
+                    speechEn: 'Lesson 9: Simplifying expressions containing square roots. Click any of the four 3D stations around the central radical core to explore taking a factor out of or into the root sign, clearing fractions and rationalising denominators, simplifying square root expressions, and conjugate pairs.',
+                    descEn: 'Explore the 4 interactive 3D learning stations arranged around the glowing central √ Radical Core Pedestal. Click any 3D model or speaker button to listen to English pronunciation, and toggle Vietnamese explanations anytime.',
+                    descVi: 'Khám phá 4 trạm học tập 3D xung quanh bệ trung tâm √ phát sáng. Nhấp vào mô hình 3D hoặc nút loa để nghe phát âm tiếng Anh chuẩn và bật/tắt giải thích tiếng Việt bất cứ lúc nào.'
+                },
+                factor: {
+                    id: 'factor',
+                    badge: 'Station 1 • Orange / Amber Portal',
+                    badgeCls: 'bg-orange-100 text-orange-700',
+                    titleEn: 'Taking a Factor Out of / Into the Root Sign',
+                    titleVi: 'Đưa thừa số ra ngoài / vào trong dấu căn',
+                    speechEn: 'Taking a factor out of or into the root sign. To take a factor out: square root of a squared times b equals the absolute value of a times square root of b, with b greater than or equal to zero. To take a factor into the root: if a is greater than or equal to zero, a root b equals square root of a squared b. If a is less than zero, a root b equals negative square root of a squared b! Examples: square root of 45 equals 3 root 5, and 5 root 2 equals square root of 50.'
+                },
+                rationalise: {
+                    id: 'rationalise',
+                    badge: 'Station 2 • Sky Blue Bridge',
+                    badgeCls: 'bg-sky-100 text-sky-700',
+                    titleEn: 'Clearing Fractions & Rationalising Denominators',
+                    titleVi: 'Khử mẫu của biểu thức lấy căn & Trục căn thức ở mẫu',
+                    speechEn: 'Clearing fractions and rationalising denominators. Clear the fraction inside the root: square root of A over B equals square root of A B all over B, with A B greater than or equal to zero and B not equal to zero. Rationalise the denominator: A over root B equals A root B over B, for B greater than zero. C over root A plus or minus B equals C times root A minus or plus B over A minus B squared. And C over root A plus or minus root B equals C times root A minus or plus root B over A minus B.'
+                },
+                simplify: {
+                    id: 'simplify',
+                    badge: 'Station 3 • Emerald Green Prisms',
+                    badgeCls: 'bg-emerald-100 text-emerald-700',
+                    titleEn: 'Simplifying Square Root Expressions',
+                    titleVi: 'Rút gọn biểu thức chứa căn thức bậc hai',
+                    speechEn: 'Simplifying square root expressions. Method: flexibly combine addition, subtraction, multiplication, division, and transformations including taking factors in or out, clearing fractions, and rationalising denominators. Example: 2 root 3 minus square root of 75 equals 2 root 3 minus 5 root 3, which simplifies to negative 3 root 3.'
+                },
+                conjugate: {
+                    id: 'conjugate',
+                    badge: 'Station 4 • Purple / Indigo Twin Crystals',
+                    badgeCls: 'bg-purple-100 text-purple-700',
+                    titleEn: 'Conjugate Pairs & Key Notes',
+                    titleVi: 'Biểu thức liên hợp & Ghi nhớ trọng tâm',
+                    speechEn: 'Conjugate pairs and key notes. The product of conjugate expressions: root A minus root B times root A plus root B equals A minus B, with A greater than or equal to zero, B greater than or equal to zero, and A not equal to B. Always remember: square root of a squared equals the absolute value of a, and square root of a all squared equals a for a greater than or equal to zero.'
+                }
+            },
+
+            // All 8 Vocabulary Terms from the Vocabulary Poster with exact IPA & Vietnamese
+            vocabulary: [
+                {
+                    id: 1,
+                    en: 'take a factor out of the root',
+                    ipa: '/teɪk ə ˈfæktər aʊt əv ðə ruːt/',
+                    vi: 'đưa thừa số ra ngoài dấu căn',
+                    example: '√45 = √(3² · 5) = 3√5',
+                    color: 'rose'
+                },
+                {
+                    id: 2,
+                    en: 'take a factor into the root',
+                    ipa: '/teɪk ə ˈfæktər ˈɪntə ðə ruːt/',
+                    vi: 'đưa thừa số vào trong dấu căn',
+                    example: '5√2 = √(5² · 2) = √50',
+                    color: 'emerald'
+                },
+                {
+                    id: 3,
+                    en: 'rationalise the denominator',
+                    ipa: '/ˈræʃənəlaɪz ðə dɪˈnɒmɪneɪtə(r)/',
+                    vi: 'trục căn thức ở mẫu',
+                    example: 'A / √B = (A√B) / B  (B > 0)',
+                    color: 'sky'
+                },
+                {
+                    id: 4,
+                    en: 'conjugate expression',
+                    ipa: '/ˈkɒndʒəɡət ɪkˈspreʃn/',
+                    vi: 'biểu thức liên hợp',
+                    example: '(√A − √B)(√A + √B) = A − B',
+                    color: 'orange'
+                },
+                {
+                    id: 5,
+                    en: 'clear the fraction inside the root',
+                    ipa: '/klɪər ðə ˈfrækʃn ɪnˈsaɪd ðə ruːt/',
+                    vi: 'khử mẫu biểu thức lấy căn',
+                    example: '√(A / B) = √(AB) / B  (AB ≥ 0, B ≠ 0)',
+                    color: 'teal'
+                },
+                {
+                    id: 6,
+                    en: 'numerator',
+                    ipa: '/ˈnjuːməreɪtə(r)/',
+                    vi: 'tử thức / tử số',
+                    example: 'In A/√B, the numerator is A.',
+                    color: 'purple'
+                },
+                {
+                    id: 7,
+                    en: 'denominator',
+                    ipa: '/dɪˈnɒmɪneɪtə(r)/',
+                    vi: 'mẫu thức / mẫu số',
+                    example: 'Make the denominator rational (free of roots).',
+                    color: 'lime'
+                },
+                {
+                    id: 8,
+                    en: 'simplify',
+                    ipa: '/ˈsɪmplɪfaɪ/',
+                    vi: 'rút gọn',
+                    example: '2√3 − √75 = 2√3 − 5√3 = −3√3',
+                    color: 'blue'
+                }
+            ]
+        };
+
+        // =========================================================================
+        // 2. APPLICATION STATE & STRICT ENGLISH-ONLY SPEECH SYNTHESIS
+        // =========================================================================
+        const state = {
+            activeStation: 'overview',
+            activeTab: 'mindmap',
+            showVietnamese: true,
+            autoSpeak: true,
+            speechRate: 1.0,
+            vocabSearch: '',
+            // Interactive 3D Radical Lab State
+            labMode: 'factor', // 'factor' | 'rationalise'
+            // Mode A: Taking Factor Out / In
+            factorDir: 'out', // 'out' (√(a²b) -> |a|√b) | 'in' (a√b -> ±√(a²b))
+            factorA: -3,      // -6 to 6 (non-zero default -3 to show sign rule clearly)
+            factorB: 5,       // 2 to 7 (square-free radicands)
+            // Mode B: Rationalise Denominator & Conjugate Pairs
+            ratType: 'conjRoot', // 'single' (A/√B) | 'conjNum' (C/(√A ± B)) | 'conjRoot' (C/(√A ± √B))
+            ratSign: '+',        // '+' or '-'
+            ratA: 5,
+            ratB: 2,
+            ratC: 6
+        };
+
+        let englishVoice = null;
+
+        function initEnglishVoices() {
+            try {
+                if (!('speechSynthesis' in window)) return;
+                const selectVoice = () => {
+                    const voices = window.speechSynthesis.getVoices() || [];
+                    englishVoice =
+                        voices.find(v => v.lang === 'en-US' && (v.name.includes('Google') || v.name.includes('Natural') || v.name.includes('Samantha'))) ||
+                        voices.find(v => v.lang === 'en-GB' && v.name.includes('Google')) ||
+                        voices.find(v => v.lang && (v.lang.startsWith('en-US') || v.lang.startsWith('en-GB') || v.lang.startsWith('en'))) ||
+                        null;
+                };
+                selectVoice();
+                window.speechSynthesis.onvoiceschanged = selectVoice;
+            } catch (e) {
+                console.warn('SpeechSynthesis init warning:', e);
+            }
+        }
+
+        /**
+         * Strictly speaks ONLY English text (`en-US`). Never speaks Vietnamese.
+         */
+        function speakEnglish(text, btnEl = null) {
+            try {
+                if (!('speechSynthesis' in window)) {
+                    setAudioStatus('Speech synthesis not supported in this browser.');
+                    return;
+                }
+                window.speechSynthesis.cancel();
+                document.querySelectorAll('.speaking-now').forEach(el => el.classList.remove('speaking-now'));
+
+                const normalized = String(text)
+                    .replace(/√\(([^)]+)\)/g, 'square root of $1')
+                    .replace(/√([0-9A-Za-z]+)/g, 'root $1')
+                    .replace(/√/g, 'square root ')
+                    .replace(/²/g, ' squared')
+                    .replace(/≤/g, ' is less than or equal to ')
+                    .replace(/≥/g, ' is greater than or equal to ')
+                    .replace(/≠/g, ' is not equal to ')
+                    .replace(/±/g, ' plus or minus ')
+                    .replace(/∓/g, ' minus or plus ')
+                    .replace(/·/g, ' times ')
+                    .replace(/\|([a-zA-Z0-9-]+)\|/g, 'absolute value of $1');
+
+                const utter = new SpeechSynthesisUtterance(normalized);
+                utter.lang = 'en-US';
+                if (englishVoice) utter.voice = englishVoice;
+                utter.rate = state.speechRate;
+                utter.pitch = 1.02;
+
+                utter.onstart = () => {
+                    if (btnEl) btnEl.classList.add('speaking-now');
+                    const dot = document.getElementById('audio-dot');
+                    if (dot) dot.className = 'w-2 h-2 rounded-full bg-blue-400 animate-ping shrink-0';
+                    setAudioStatus(`Speaking (${state.speechRate}x EN): "${text}"`);
+                };
+
+                utter.onend = () => {
+                    if (btnEl) btnEl.classList.remove('speaking-now');
+                    const dot = document.getElementById('audio-dot');
+                    if (dot) dot.className = 'w-2 h-2 rounded-full bg-emerald-400 shrink-0';
+                    setAudioStatus('English Speech Ready • Click any 3D station or 🔊 button');
+                };
+
+                utter.onerror = () => {
+                    if (btnEl) btnEl.classList.remove('speaking-now');
+                    const dot = document.getElementById('audio-dot');
+                    if (dot) dot.className = 'w-2 h-2 rounded-full bg-emerald-400 shrink-0';
+                };
+
+                window.speechSynthesis.speak(utter);
+            } catch (err) {
+                console.warn('Speech error:', err);
+                setAudioStatus('English Speech Ready');
+            }
+        }
+
+        function stopSpeech() {
+            try {
+                if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+            } catch (e) {}
+            document.querySelectorAll('.speaking-now').forEach(el => el.classList.remove('speaking-now'));
+            const dot = document.getElementById('audio-dot');
+            if (dot) dot.className = 'w-2 h-2 rounded-full bg-emerald-400 shrink-0';
+            setAudioStatus('Stopped');
+        }
+
+        function setAudioStatus(msg) {
+            const el = document.getElementById('audio-status');
+            if (el) el.textContent = msg;
+        }
+
+        function setVietnameseVisible(visible) {
+            state.showVietnamese = visible;
+            document.body.classList.toggle('hide-vi', !visible);
+
+            const btnEn = document.getElementById('btn-lang-en');
+            const btnEnVi = document.getElementById('btn-lang-envi');
+            if (visible) {
+                btnEnVi.className = 'px-2.5 py-1 rounded-lg text-xs font-bold transition bg-indigo-600 text-white shadow-xs';
+                btnEn.className = 'px-2.5 py-1 rounded-lg text-xs font-bold transition text-slate-600 hover:text-slate-900';
+            } else {
+                btnEn.className = 'px-2.5 py-1 rounded-lg text-xs font-bold transition bg-blue-600 text-white shadow-xs';
+                btnEnVi.className = 'px-2.5 py-1 rounded-lg text-xs font-bold transition text-slate-600 hover:text-slate-900';
+            }
+            update3DSpriteLabels();
+        }
+
+        function toggleAutoSpeak() {
+            state.autoSpeak = !state.autoSpeak;
+            const btn = document.getElementById('btn-autospeak');
+            if (state.autoSpeak) {
+                btn.className = 'px-2.5 py-1.5 rounded-xl bg-emerald-50 text-emerald-700 border border-emerald-200 hover:bg-emerald-100 text-xs font-bold transition';
+                btn.textContent = '🔊 Auto-Read EN: ON';
+            } else {
+                btn.className = 'px-2.5 py-1.5 rounded-xl bg-slate-100 text-slate-500 border border-slate-200 hover:bg-slate-200 text-xs font-bold transition';
+                btn.textContent = '🔇 Auto-Read EN: OFF';
+            }
+        }
+
+        function toggleSpeechRate() {
+            state.speechRate = state.speechRate === 1.0 ? 0.75 : 1.0;
+            document.getElementById('btn-speed').textContent = state.speechRate === 1.0 ? '1.0x Normal' : '0.75x Slow';
+        }
+
+        function switchTab(tab) {
+            state.activeTab = tab;
+            ['mindmap', 'vocab', 'lab'].forEach(t => {
+                const btn = document.getElementById(`tab-${t}`);
+                if (t === tab) {
+                    btn.className = 'flex-1 py-2 px-2 rounded-xl text-xs font-bold transition bg-indigo-600 text-white shadow-xs';
+                } else {
+                    btn.className = 'flex-1 py-2 px-2 rounded-xl text-xs font-bold transition text-slate-600 hover:bg-slate-200/70';
+                }
+            });
+            renderPanel();
+        }
+
+        // =========================================================================
+        // 3. RIGHT PANEL RENDERERS (MIND MAP, 8 VOCABULARY, 3D RADICAL LAB)
+        // =========================================================================
+        function renderPanel() {
+            const body = document.getElementById('panel-body');
+            if (!body) return;
+
+            if (state.activeTab === 'vocab') {
+                renderVocabTab(body);
+            } else if (state.activeTab === 'lab') {
+                renderLabTab(body);
+            } else {
+                renderMindMapTab(body);
+            }
+        }
+
+        function renderMindMapTab(container) {
+            const st = LESSON9_DATA.stations[state.activeStation] || LESSON9_DATA.stations.overview;
+
+            container.innerHTML = `
+                <!-- Active Station Header Card -->
+                <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-xs space-y-2">
+                    <div class="flex items-center justify-between gap-2">
+                        <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full ${st.badgeCls}">${st.badge}</span>
+                        <button onclick="speakEnglish(\`${st.speechEn}\`, this)" class="px-3 py-1 rounded-xl bg-blue-50 hover:bg-blue-600 text-blue-700 hover:text-white text-xs font-bold border border-blue-200 transition">
+                            🔊 Read EN
+                        </button>
+                    </div>
+                    <h2 class="text-sm sm:text-base font-extrabold text-slate-900">${st.titleEn}</h2>
+                    <p class="vi-text text-xs font-semibold text-indigo-700 bg-indigo-50 px-2.5 py-1 rounded-lg border border-indigo-100">
+                        ${st.titleVi}
+                    </p>
+                    ${st.descEn ? `<p class="text-xs text-slate-600 leading-relaxed">${st.descEn}</p>` : ''}
+                    ${st.descVi ? `<p class="vi-text text-xs text-slate-500 italic border-l-2 border-indigo-400 pl-2.5">${st.descVi}</p>` : ''}
+                </div>
+
+                <!-- 1. ORANGE CARD: TAKING A FACTOR OUT OF / INTO THE ROOT SIGN -->
+                <div class="bg-orange-50/80 rounded-2xl p-4 border border-orange-200 space-y-2.5">
+                    <div class="flex items-center justify-between gap-2">
+                        <span class="text-xs font-extrabold text-orange-900 uppercase tracking-wide">
+                            1. Taking a Factor Out / Into the Root <span class="vi-text text-orange-700 font-bold">(Đưa thừa số ra / vào dấu căn)</span>
+                        </span>
+                        <button onclick="speakEnglish('Taking a factor out of the root sign: square root of a squared b equals absolute value of a times root b, with b greater than or equal to zero. Taking a factor into the root sign: a root b equals square root of a squared b when a is greater than or equal to zero, and equals negative square root of a squared b when a is less than zero.', this)" class="px-2.5 py-1 rounded-lg bg-orange-600 hover:bg-orange-700 text-white text-[11px] font-bold shrink-0 transition">
+                            🔊 Read EN
+                        </button>
+                    </div>
+
+                    <div class="space-y-2 text-xs">
+                        <div class="bg-white p-3 rounded-xl border border-orange-200/80 space-y-1">
+                            <div class="font-extrabold text-orange-700">Take a factor out of the root sign <span class="vi-text text-indigo-600">(Đưa ra ngoài dấu căn):</span></div>
+                            <div class="font-mono-math text-sm font-extrabold text-slate-900">√(a²b) = |a|√b   <span class="text-xs font-semibold text-slate-500">(with b ≥ 0)</span></div>
+                        </div>
+
+                        <div class="bg-white p-3 rounded-xl border border-orange-200/80 space-y-1">
+                            <div class="font-extrabold text-amber-700">Take a factor into the root sign <span class="vi-text text-indigo-600">(Đưa vào trong dấu căn):</span></div>
+                            <div class="font-mono-math text-xs font-bold text-emerald-700">• a√b = √(a²b)    (with a ≥ 0, b ≥ 0)</div>
+                            <div class="font-mono-math text-xs font-bold text-rose-700">• a√b = −√(a²b)   (with a &lt; 0, b ≥ 0)</div>
+                        </div>
+
+                        <div class="bg-amber-50 p-2.5 rounded-xl border border-amber-200 font-mono-math text-xs text-slate-800 space-y-0.5">
+                            <div class="font-sans font-bold text-amber-900">Examples <span class="vi-text">(Ví dụ)</span>:</div>
+                            <div>• √45 = √(3² · 5) = 3√5</div>
+                            <div>• 5√2 = √(5² · 2) = √50</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 2. SKY BLUE CARD: CLEARING FRACTIONS & RATIONALISING DENOMINATORS -->
+                <div class="bg-sky-50/80 rounded-2xl p-4 border border-sky-200 space-y-2.5">
+                    <div class="flex items-center justify-between gap-2">
+                        <span class="text-xs font-extrabold text-sky-900 uppercase tracking-wide">
+                            2. Clearing Fractions &amp; Rationalising <span class="vi-text text-sky-700 font-bold">(Khử mẫu &amp; Trục căn thức)</span>
+                        </span>
+                        <button onclick="speakEnglish('Clear the fraction inside the root: square root of A over B equals square root of A B over B, with A B greater than or equal to zero and B not equal to zero. Rationalise the denominator: A over root B equals A root B over B. C over root A plus or minus B equals C times root A minus or plus B over A minus B squared. And C over root A plus or minus root B equals C times root A minus or plus root B over A minus B.', this)" class="px-2.5 py-1 rounded-lg bg-sky-600 hover:bg-sky-700 text-white text-[11px] font-bold shrink-0 transition">
+                            🔊 Read EN
+                        </button>
+                    </div>
+
+                    <div class="space-y-2 text-xs">
+                        <div class="bg-white p-3 rounded-xl border border-sky-200/80 space-y-1">
+                            <div class="font-extrabold text-sky-700">Clear the fraction inside the root <span class="vi-text text-indigo-600">(Khử mẫu biểu thức lấy căn):</span></div>
+                            <div class="font-mono-math text-xs font-extrabold text-slate-900">√(A / B) = √(AB) / B   <span class="text-slate-500 font-semibold">(with AB ≥ 0, B ≠ 0)</span></div>
+                        </div>
+
+                        <div class="bg-white p-3 rounded-xl border border-sky-200/80 space-y-1.5">
+                            <div class="font-extrabold text-blue-700">Rationalise the denominator <span class="vi-text text-indigo-600">(Trục căn thức ở mẫu):</span></div>
+                            <div class="font-mono-math text-xs font-bold text-slate-800 space-y-1">
+                                <div class="bg-sky-50 px-2.5 py-1 rounded-lg">• A / √B = (A√B) / B   <span class="text-slate-500">(B &gt; 0)</span></div>
+                                <div class="bg-sky-50 px-2.5 py-1 rounded-lg">• C / (√A ± B) = C(√A ∓ B) / (A − B²)</div>
+                                <div class="bg-sky-50 px-2.5 py-1 rounded-lg">• C / (√A ± √B) = C(√A ∓ √B) / (A − B)</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 3. EMERALD CARD: SIMPLIFYING SQUARE ROOT EXPRESSIONS -->
+                <div class="bg-emerald-50/80 rounded-2xl p-4 border border-emerald-200 space-y-2.5">
+                    <div class="flex items-center justify-between gap-2">
+                        <span class="text-xs font-extrabold text-emerald-900 uppercase tracking-wide">
+                            3. Simplifying Square Root Expressions <span class="vi-text text-emerald-700 font-bold">(Rút gọn biểu thức)</span>
+                        </span>
+                        <button onclick="speakEnglish('Simplifying square root expressions. Combine addition, subtraction, multiplication, division and transformations: taking factors in or out, clearing fractions, and rationalising denominators. Example: 2 root 3 minus square root of 75 equals 2 root 3 minus 5 root 3 equals negative 3 root 3.', this)" class="px-2.5 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-[11px] font-bold shrink-0 transition">
+                            🔊 Read EN
+                        </button>
+                    </div>
+
+                    <div class="bg-white p-3 rounded-xl border border-emerald-200/80 text-xs space-y-1.5">
+                        <div><b>Method:</b> Flexibly combine addition, subtraction, multiplication, division and transformations: taking factors in/out, clearing fractions, and rationalising denominators.</div>
+                        <div class="vi-text text-[11px] text-slate-500"><b>Phương pháp:</b> Phối hợp linh hoạt các phép tính cộng, trừ, nhân, chia và các phép biến đổi: đưa thừa số ra/vào, khử mẫu, trục căn thức.</div>
+                        <div class="font-mono-math text-xs font-extrabold text-emerald-800 bg-emerald-50 px-3 py-1.5 rounded-lg border border-emerald-200">
+                            Example: 2√3 − √75 = 2√3 − 5√3 = −3√3
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 4. PURPLE CARD: CONJUGATE PAIRS & REMEMBER -->
+                <div class="bg-purple-50/80 rounded-2xl p-4 border border-purple-200 space-y-2.5">
+                    <div class="flex items-center justify-between gap-2">
+                        <span class="text-xs font-extrabold text-purple-900 uppercase tracking-wide">
+                            4. Conjugate Pairs &amp; Remember! <span class="vi-text text-purple-700 font-bold">(Biểu thức liên hợp)</span>
+                        </span>
+                        <button onclick="speakEnglish('Conjugate pairs: root A minus root B times root A plus root B equals A minus B, with A greater than or equal to zero, B greater than or equal to zero, and A not equal to B.', this)" class="px-2.5 py-1 rounded-lg bg-purple-600 hover:bg-purple-700 text-white text-[11px] font-bold shrink-0 transition">
+                            🔊 Read EN
+                        </button>
+                    </div>
+
+                    <div class="bg-white p-3 rounded-xl border border-purple-200/80 text-xs space-y-1">
+                        <div class="font-mono-math text-sm font-extrabold text-purple-900">(√A − √B)(√A + √B) = A − B</div>
+                        <div class="text-[11px] font-semibold text-slate-500">Condition: A ≥ 0, B ≥ 0, A ≠ B <span class="vi-text text-indigo-600">(Điều kiện có nghĩa)</span></div>
+                    </div>
+                </div>
+
+                <button onclick="switchTab('lab')" class="w-full py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold shadow-xs transition">
+                    🧪 Launch Interactive 3D Radical Lab (Phòng thí nghiệm Căn thức 3D)
+                </button>
+            `;
+        }
+
+        function renderVocabTab(container) {
+            const q = state.vocabSearch.trim().toLowerCase();
+            const filtered = LESSON9_DATA.vocabulary.filter(v =>
+                v.en.toLowerCase().includes(q) ||
+                v.vi.toLowerCase().includes(q) ||
+                v.example.toLowerCase().includes(q)
+            );
+
+            const allTerms = LESSON9_DATA.vocabulary.map(v => v.en).join(', ');
+
+            let html = `
+                <div class="space-y-2.5">
+                    <div class="flex items-center justify-between gap-2">
+                        <div>
+                            <h2 class="text-sm font-extrabold text-slate-900">Math Vocabulary – Lesson 9 (8 Key Terms)</h2>
+                            <p class="vi-text text-[11px] text-indigo-600 font-medium">Bấm vào thẻ bất kỳ để nghe phát âm tiếng Anh chuẩn</p>
+                        </div>
+                        <button onclick="speakEnglish(\`Lesson 9 vocabulary: ${allTerms}.\`, this)" class="px-2.5 py-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold shrink-0 transition">
+                            🔊 Read All
+                        </button>
+                    </div>
+
+                    <input type="text" value="${state.vocabSearch}" oninput="state.vocabSearch=this.value; renderVocabTab(document.getElementById('panel-body'));" placeholder="Search English or Vietnamese vocabulary..." class="w-full px-3 py-2 rounded-xl bg-white border border-slate-200 text-xs font-medium focus:outline-none focus:border-indigo-500">
+                </div>
+
+                <div class="space-y-2">
+            `;
+
+            filtered.forEach(item => {
+                const spoken = `${item.en}. Example: ${item.example}`;
+                html += `
+                    <div onclick="speakEnglish(\`${spoken}\`, this)" class="bg-white hover:bg-indigo-50/60 rounded-2xl p-3 border border-slate-200 shadow-xs cursor-pointer transition group">
+                        <div class="flex items-start justify-between gap-2">
+                            <div class="flex items-start gap-2.5">
+                                <span class="w-6 h-6 rounded-full bg-${item.color}-100 text-${item.color}-700 font-extrabold text-xs flex items-center justify-center shrink-0 mt-0.5">
+                                    ${item.id}
+                                </span>
+                                <div>
+                                    <div class="text-sm font-extrabold text-slate-900 group-hover:text-indigo-700 transition">${item.en}</div>
+                                    <div class="font-mono-math text-[11px] text-slate-500">${item.ipa}</div>
+                                    <div class="vi-text text-xs font-bold text-indigo-600 mt-0.5">${item.vi}</div>
+                                </div>
+                            </div>
+                            <button type="button" onclick="event.stopPropagation(); speakEnglish(\`${item.en}\`, this)" class="px-2.5 py-1.5 rounded-xl bg-slate-100 group-hover:bg-indigo-600 group-hover:text-white text-slate-700 text-xs font-bold transition shrink-0" title="Pronounce English term">
+                                🔊
+                            </button>
+                        </div>
+                        <div class="mt-2 pt-1.5 border-t border-slate-100 font-mono-math text-[11px] text-slate-600 flex items-center justify-between gap-2">
+                            <span>${item.example}</span>
+                            <button type="button" onclick="event.stopPropagation(); speakEnglish(\`${item.example}\`, this)" class="text-indigo-600 hover:underline font-sans font-bold shrink-0">
+                                🔊 Ex
+                            </button>
+                        </div>
+                    </div>
+                `;
+            });
+
+            if (filtered.length === 0) {
+                html += `<div class="text-center text-xs text-slate-400 py-6">No matching terms found.</div>`;
+            }
+
+            html += `</div>`;
+            container.innerHTML = html;
+        }
+
+        function renderLabTab(container) {
+            let html = `
+                <!-- Lab Mode Switcher -->
+                <div class="grid grid-cols-2 gap-1.5 bg-slate-100 p-1 rounded-2xl border border-slate-200">
+                    <button onclick="setLabMode('factor')" class="py-2 px-2 rounded-xl text-xs font-bold transition ${state.labMode === 'factor' ? 'bg-orange-600 text-white shadow-xs' : 'text-slate-600 hover:bg-white'}">
+                        Mode A: Factor Out / In
+                    </button>
+                    <button onclick="setLabMode('rationalise')" class="py-2 px-2 rounded-xl text-xs font-bold transition ${state.labMode === 'rationalise' ? 'bg-sky-600 text-white shadow-xs' : 'text-slate-600 hover:bg-white'}">
+                        Mode B: Rationalise &amp; Conjugate
+                    </button>
+                </div>
+            `;
+
+            if (state.labMode === 'factor') {
+                const { factorDir, factorA, factorB } = state;
+                const absA = Math.abs(factorA);
+                const aSq = factorA * factorA;
+                const insideProduct = aSq * factorB;
+                const isNegA = factorA < 0;
+
+                let stepTitle = '';
+                let exprStart = '';
+                let exprMid = '';
+                let exprFinal = '';
+                let speechStr = '';
+                let ruleNoteEn = '';
+                let ruleNoteVi = '';
+
+                if (factorDir === 'out') {
+                    stepTitle = 'Take Factor Out of the Root Sign';
+                    exprStart = `√(${aSq} · ${factorB}) = √${insideProduct}`;
+                    exprMid = `|${factorA}|√${factorB}`;
+                    exprFinal = `${absA}√${factorB}`;
+                    ruleNoteEn = `Since √(a²b) = |a|√b (b ≥ 0), √((${factorA})² · ${factorB}) = |${factorA}|√${factorB} = ${absA}√${factorB}.`;
+                    ruleNoteVi = `Áp dụng √(a²b) = |a|√b (b ≥ 0): √((${factorA})² · ${factorB}) = |${factorA}|√${factorB} = ${absA}√${factorB}.`;
+                    speechStr = `Take a factor out of the root: square root of ${insideProduct} equals square root of ${factorA} squared times ${factorB}, which equals absolute value of ${factorA} root ${factorB}, giving ${absA} root ${factorB}.`;
+                } else {
+                    stepTitle = 'Take Factor Into the Root Sign';
+                    exprStart = `${factorA}√${factorB}`;
+                    if (isNegA) {
+                        exprMid = `−√((${factorA})² · ${factorB})`;
+                        exprFinal = `−√${insideProduct}`;
+                        ruleNoteEn = `Because a = ${factorA} < 0, keep the minus sign OUTSIDE the root: a√b = −√(a²b).`;
+                        ruleNoteVi = `Vì a = ${factorA} < 0 (số âm), ta giữ dấu trừ ở NGOÀI dấu căn: ${factorA}√${factorB} = −√(${aSq} · ${factorB}) = −√${insideProduct}.`;
+                        speechStr = `Take a factor into the root: since ${factorA} is negative, ${factorA} root ${factorB} equals negative square root of ${aSq} times ${factorB}, which is negative square root of ${insideProduct}.`;
+                    } else {
+                        exprMid = `√(${factorA}² · ${factorB})`;
+                        exprFinal = `√${insideProduct}`;
+                        ruleNoteEn = `Because a = ${factorA} ≥ 0, bring a inside as a²: a√b = √(a²b).`;
+                        ruleNoteVi = `Vì a = ${factorA} ≥ 0 (không âm), đưa vào trong dấu căn bình phương lên: ${factorA}√${factorB} = √(${aSq} · ${factorB}) = √${insideProduct}.`;
+                        speechStr = `Take a factor into the root: since ${factorA} is non-negative, ${factorA} root ${factorB} equals square root of ${aSq} times ${factorB}, which is square root of ${insideProduct}.`;
+                    }
+                }
+
+                html += `
+                    <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-xs space-y-3">
+                        <div class="flex items-center justify-between gap-2">
+                            <div>
+                                <h2 class="text-xs font-extrabold text-orange-800 uppercase">${stepTitle}</h2>
+                                <p class="vi-text text-[11px] text-slate-500">Điều chỉnh a và b để xem khối 3D di chuyển ra/vào cổng √</p>
+                            </div>
+                            <button onclick="speakEnglish(\`${speechStr}\`, this)" class="px-3 py-1.5 rounded-xl bg-orange-600 hover:bg-orange-700 text-white text-xs font-bold shrink-0 transition">
+                                🔊 Read EN
+                            </button>
+                        </div>
+
+                        <!-- Direction Toggle -->
+                        <div class="grid grid-cols-2 gap-1.5 bg-orange-50 p-1 rounded-xl border border-orange-200">
+                            <button onclick="updateFactorLab('factorDir', 'out')" class="py-1.5 rounded-lg text-xs font-bold transition ${factorDir === 'out' ? 'bg-orange-600 text-white shadow-xs' : 'text-orange-800'}">
+                                ⬅️ Take Out: √(a²b) → |a|√b
+                            </button>
+                            <button onclick="updateFactorLab('factorDir', 'in')" class="py-1.5 rounded-lg text-xs font-bold transition ${factorDir === 'in' ? 'bg-amber-600 text-white shadow-xs' : 'text-amber-900'}">
+                                ➡️ Take In: a√b → ±√(a²b)
+                            </button>
+                        </div>
+
+                        <!-- Presets from Mind Map -->
+                        <div class="flex flex-wrap items-center gap-1.5 text-[11px]">
+                            <span class="font-bold text-slate-500">Examples:</span>
+                            <button onclick="applyFactorPreset('out', 3, 5)" class="px-2 py-1 rounded-lg bg-slate-100 hover:bg-orange-100 font-mono-math font-bold text-slate-700">√45 = 3√5</button>
+                            <button onclick="applyFactorPreset('in', 5, 2)" class="px-2 py-1 rounded-lg bg-slate-100 hover:bg-orange-100 font-mono-math font-bold text-slate-700">5√2 = √50</button>
+                            <button onclick="applyFactorPreset('in', -3, 5)" class="px-2 py-1 rounded-lg bg-rose-50 hover:bg-rose-100 font-mono-math font-bold text-rose-700">−3√5 = −√45 (a &lt; 0)</button>
+                        </div>
+
+                        <!-- Sliders for a and b -->
+                        <div class="grid grid-cols-2 gap-2">
+                            <div class="bg-slate-50 p-2.5 rounded-xl border border-slate-200">
+                                <div class="flex justify-between text-xs font-bold mb-1">
+                                    <span>Factor a (a ≠ 0)</span>
+                                    <span class="font-mono-math ${isNegA ? 'text-rose-600' : 'text-emerald-700'}">a = ${factorA}</span>
+                                </div>
+                                <input type="range" min="-6" max="6" step="1" value="${factorA}" oninput="let v=+this.value; if(v===0)v=1; updateFactorLab('factorA', v);" class="w-full accent-orange-600 cursor-pointer">
+                                <div class="text-[10px] font-bold mt-0.5 ${isNegA ? 'text-rose-600' : 'text-emerald-600'}">
+                                    ${isNegA ? 'a < 0 (Negative factor)' : 'a > 0 (Positive factor)'}
+                                </div>
+                            </div>
+
+                            <div class="bg-slate-50 p-2.5 rounded-xl border border-slate-200">
+                                <div class="flex justify-between text-xs font-bold mb-1">
+                                    <span>Radicand b (b ≥ 0)</span>
+                                    <span class="font-mono-math text-blue-700">b = ${factorB}</span>
+                                </div>
+                                <select onchange="updateFactorLab('factorB', +this.value)" class="w-full px-2 py-1 rounded-lg bg-white border border-slate-200 font-mono-math text-xs font-bold">
+                                    ${[2, 3, 5, 6, 7].map(val => `<option value="${val}" ${factorB === val ? 'selected' : ''}>b = ${val}</option>`).join('')}
+                                </select>
+                                <div class="text-[10px] text-slate-400 mt-0.5">Prime/square-free b</div>
+                            </div>
+                        </div>
+
+                        <!-- Step-by-Step Result -->
+                        <div class="bg-slate-900 text-white rounded-2xl p-3.5 space-y-1.5 font-mono-math text-xs">
+                            <div class="flex justify-between">
+                                <span class="text-slate-400">Expression:</span>
+                                <span class="text-amber-300 font-bold">${exprStart}</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="text-orange-300">Transform:</span>
+                                <span>${exprMid}</span>
+                            </div>
+                            <div class="flex justify-between pt-1.5 border-t border-slate-700 text-sm font-extrabold">
+                                <span class="text-emerald-400">Simplified:</span>
+                                <span class="px-2.5 py-0.5 rounded bg-emerald-500/20 text-emerald-300 border border-emerald-400/40">${exprFinal}</span>
+                            </div>
+                        </div>
+
+                        <div class="p-2.5 rounded-xl bg-orange-50 border border-orange-200 text-[11px] text-orange-950 space-y-1">
+                            <div class="font-semibold">${ruleNoteEn}</div>
+                            <div class="vi-text text-orange-800">${ruleNoteVi}</div>
+                        </div>
+                    </div>
+                `;
+            } else {
+                // Mode B: Rationalise Denominator & Conjugate Pairs
+                const { ratType, ratSign, ratA, ratB, ratC } = state;
+                const oppSign = ratSign === '+' ? '−' : '+';
+                let origExpr = '';
+                let multStep = '';
+                let denomVal = 1;
+                let finalExpr = '';
+                let speechRat = '';
+                let explanationVi = '';
+
+                if (ratType === 'single') {
+                    // C / √B = (C√B) / B
+                    origExpr = `${ratC} / √${ratB}`;
+                    multStep = `(${ratC} · √${ratB}) / (√${ratB} · √${ratB})`;
+                    denomVal = ratB;
+                    finalExpr = `(${ratC}√${ratB}) / ${ratB}`;
+                    explanationVi = `Nhân cả tử và mẫu với √${ratB} (với ${ratB} > 0) để khử căn ở mẫu thức.`;
+                    speechRat = `Rationalise ${ratC} over root ${ratB}. Multiply numerator and denominator by root ${ratB} to get ${ratC} root ${ratB} over ${ratB}.`;
+                } else if (ratType === 'conjNum') {
+                    // C / (√A ± B) = C(√A ∓ B) / (A - B²)
+                    const aVal = Math.max(2, ratA);
+                    const bVal = ratB === Math.sqrt(aVal) ? ratB + 1 : ratB;
+                    denomVal = aVal - bVal * bVal;
+                    origExpr = `${ratC} / (√${aVal} ${ratSign} ${bVal})`;
+                    multStep = `${ratC}(√${aVal} ${oppSign} ${bVal}) / [(√${aVal})² − ${bVal}²]`;
+                    finalExpr = `${ratC}(√${aVal} ${oppSign} ${bVal}) / (${denomVal})`;
+                    explanationVi = `Nhân cả tử và mẫu với biểu thức liên hợp (√${aVal} ${oppSign} ${bVal}), áp dụng hằng đẳng thức (√A − B)(√A + B) = A − B² = ${aVal} − ${bVal * bVal} = ${denomVal}.`;
+                    speechRat = `Rationalise ${ratC} over root ${aVal} ${ratSign === '+' ? 'plus' : 'minus'} ${bVal}. Multiply top and bottom by the conjugate root ${aVal} ${oppSign === '+' ? 'plus' : 'minus'} ${bVal}. The denominator becomes ${aVal} minus ${bVal * bVal}, which equals ${denomVal}.`;
+                } else {
+                    // C / (√A ± √B) = C(√A ∓ √B) / (A - B)
+                    const aVal = ratA;
+                    const bVal = ratB === aVal ? ratB + 1 : ratB;
+                    denomVal = aVal - bVal;
+                    origExpr = `${ratC} / (√${aVal} ${ratSign} √${bVal})`;
+                    multStep = `${ratC}(√${aVal} ${oppSign} √${bVal}) / [(√${aVal} − √${bVal})(√${aVal} + √${bVal})]`;
+                    finalExpr = `${ratC}(√${aVal} ${oppSign} √${bVal}) / (${denomVal})`;
+                    explanationVi = `Nhân cả tử và mẫu với biểu thức liên hợp (√${aVal} ${oppSign} √${bVal}). Hai tinh thể liên hợp hợp nhất ở mẫu thành (√${aVal})² − (√${bVal})² = ${aVal} − ${bVal} = ${denomVal}.`;
+                    speechRat = `Rationalise ${ratC} over root ${aVal} ${ratSign === '+' ? 'plus' : 'minus'} root ${bVal}. Multiply numerator and denominator by the conjugate expression root ${aVal} ${oppSign === '+' ? 'plus' : 'minus'} root ${bVal}. The denominator simplifies to ${aVal} minus ${bVal}, which equals ${denomVal}.`;
+                }
+
+                html += `
+                    <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-xs space-y-3">
+                        <div class="flex items-center justify-between gap-2">
+                            <div>
+                                <h2 class="text-xs font-extrabold text-sky-900 uppercase">Rationalising &amp; Conjugate Fusion</h2>
+                                <p class="vi-text text-[11px] text-slate-500">Chọn dạng trục căn thức &amp; quan sát hai tinh thể liên hợp hợp nhất</p>
+                            </div>
+                            <button onclick="speakEnglish(\`${speechRat}\`, this)" class="px-3 py-1.5 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-xs font-bold shrink-0 transition">
+                                🔊 Read EN
+                            </button>
+                        </div>
+
+                        <!-- Formula Type Selector -->
+                        <div class="grid grid-cols-3 gap-1 bg-sky-50 p-1 rounded-xl border border-sky-200 font-mono-math text-[11px]">
+                            <button onclick="updateRatLab('ratType', 'single')" class="py-1.5 px-1 rounded-lg font-bold transition ${ratType === 'single' ? 'bg-sky-600 text-white shadow-xs' : 'text-sky-900'}">
+                                A / √B
+                            </button>
+                            <button onclick="updateRatLab('ratType', 'conjNum')" class="py-1.5 px-1 rounded-lg font-bold transition ${ratType === 'conjNum' ? 'bg-sky-600 text-white shadow-xs' : 'text-sky-900'}">
+                                C / (√A ± B)
+                            </button>
+                            <button onclick="updateRatLab('ratType', 'conjRoot')" class="py-1.5 px-1 rounded-lg font-bold transition ${ratType === 'conjRoot' ? 'bg-purple-600 text-white shadow-xs' : 'text-purple-900'}">
+                                C / (√A ± √B)
+                            </button>
+                        </div>
+
+                        ${ratType !== 'single' ? `
+                            <div class="flex items-center justify-between bg-slate-50 px-3 py-1.5 rounded-xl border border-slate-200 text-xs">
+                                <span class="font-bold text-slate-700">Denominator Sign:</span>
+                                <div class="flex gap-1.5">
+                                    <button onclick="updateRatLab('ratSign', '+')" class="px-3 py-1 rounded-lg font-mono-math font-extrabold ${ratSign === '+' ? 'bg-indigo-600 text-white' : 'bg-white border border-slate-200'}">+</button>
+                                    <button onclick="updateRatLab('ratSign', '-')" class="px-3 py-1 rounded-lg font-mono-math font-extrabold ${ratSign === '-' ? 'bg-indigo-600 text-white' : 'bg-white border border-slate-200'}">−</button>
+                                </div>
+                            </div>
+                        ` : ''}
+
+                        <!-- Value Sliders -->
+                        <div class="grid grid-cols-3 gap-2 text-xs">
+                            <div class="bg-slate-50 p-2 rounded-xl border border-slate-200">
+                                <div class="font-bold mb-1">C = <span class="font-mono-math text-blue-700">${ratC}</span></div>
+                                <input type="range" min="1" max="10" step="1" value="${ratC}" oninput="updateRatLab('ratC', +this.value)" class="w-full accent-blue-600 cursor-pointer">
+                            </div>
+                            <div class="bg-slate-50 p-2 rounded-xl border border-slate-200">
+                                <div class="font-bold mb-1">A = <span class="font-mono-math text-purple-700">${ratA}</span></div>
+                                <input type="range" min="2" max="11" step="1" value="${ratA}" oninput="updateRatLab('ratA', +this.value)" class="w-full accent-purple-600 cursor-pointer">
+                            </div>
+                            <div class="bg-slate-50 p-2 rounded-xl border border-slate-200">
+                                <div class="font-bold mb-1">B = <span class="font-mono-math text-emerald-700">${ratB}</span></div>
+                                <input type="range" min="2" max="7" step="1" value="${ratB}" oninput="updateRatLab('ratB', +this.value)" class="w-full accent-emerald-600 cursor-pointer">
+                            </div>
+                        </div>
+
+                        <!-- Step-by-Step Rationalisation Display -->
+                        <div class="bg-slate-900 text-white rounded-2xl p-3.5 space-y-1.5 font-mono-math text-xs">
+                            <div class="flex justify-between">
+                                <span class="text-slate-400">Original:</span>
+                                <span class="text-cyan-300 font-bold">${origExpr}</span>
+                            </div>
+                            <div class="text-[11px] text-amber-300 break-all">
+                                Step 1: ${multStep}
+                            </div>
+                            <div class="flex justify-between pt-1.5 border-t border-slate-700 text-sm font-extrabold">
+                                <span class="text-emerald-400">Result:</span>
+                                <span class="px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 border border-emerald-400/40">${finalExpr}</span>
+                            </div>
+                        </div>
+
+                        <div class="p-2.5 rounded-xl bg-sky-50 border border-sky-200 text-[11px] text-sky-950">
+                            <div class="vi-text">${explanationVi}</div>
+                            <div class="font-semibold text-sky-800 mt-0.5">Notice how the denominator is now a rational integer (${denomVal}) with no square root!</div>
+                        </div>
+                    </div>
+                `;
+            }
+
+            container.innerHTML = html;
+        }
+
+        function setLabMode(mode) {
+            state.labMode = mode;
+            focusStation(mode === 'factor' ? 'factor' : 'conjugate', false);
+            renderLabTab(document.getElementById('panel-body'));
+        }
+
+        function applyFactorPreset(dir, a, b) {
+            state.factorDir = dir;
+            state.factorA = a;
+            state.factorB = b;
+            focusStation('factor', false);
+            renderLabTab(document.getElementById('panel-body'));
+        }
+
+        function updateFactorLab(key, val) {
+            state[key] = val;
+            focusStation('factor', false);
+            renderLabTab(document.getElementById('panel-body'));
+        }
+
+        function updateRatLab(key, val) {
+            state[key] = val;
+            focusStation(state.ratType === 'single' ? 'rationalise' : 'conjugate', false);
+            renderLabTab(document.getElementById('panel-body'));
+        }
+
+        // =========================================================================
+        // 4. THREE.JS 3D SCENE, HIGH-DPI SPRITES & 4 INTERACTIVE STATIONS
+        // =========================================================================
+        let scene, camera, renderer, controls, raycaster, mouse;
+        const clickableMeshes = [];
+        const spriteRegistry = [];
+
+        // Dynamic 3D animation objects
+        let coreSpinGroup;
+        let factorOuterCube, factorInnerCube, factorMinusSignMesh;
+        let rationalLiftCube;
+        let simplifyPrismA, simplifyPrismB, simplifyResultPrism;
+        let conjCrystalLeft, conjCrystalRight, conjFusedCore;
+
+        const cameraTargetPos = new THREE.Vector3(0, 10.8, 17.8);
+        const controlsTargetLook = new THREE.Vector3(0, 1.5, 0);
+        let isCameraFlying = false;
+
+        const CAMERA_PRESETS = {
+            overview:    { pos: [0, 10.8, 17.8], look: [0, 1.5, 0] },
+            factor:      { pos: [0, 6.2, 8.2],   look: [0, 2.0, -3.2] },
+            rationalise: { pos: [-7.8, 5.4, 8.4], look: [-6.5, 1.8, 0.6] },
+            simplify:    { pos: [7.8, 5.4, 8.4],  look: [6.5, 1.8, 0.6] },
+            conjugate:   { pos: [0, 5.2, 11.4],  look: [0, 1.7, 4.6] }
+        };
+
+        /**
+         * Safe cross-browser rounded rectangle helper
+         */
+        function drawRoundRect(ctx, x, y, w, h, r) {
+            const radius = Math.min(r, w / 2, h / 2);
+            ctx.beginPath();
+            ctx.moveTo(x + radius, y);
+            ctx.lineTo(x + w - radius, y);
+            ctx.quadraticCurveTo(x + w, y, x + w, y + radius);
+            ctx.lineTo(x + w, y + h - radius);
+            ctx.quadraticCurveTo(x + w, y + h, x + w - radius, y + h);
+            ctx.lineTo(x + radius, y + h);
+            ctx.quadraticCurveTo(x, y + h, x, y + h - radius);
+            ctx.lineTo(x, y + radius);
+            ctx.quadraticCurveTo(x, y, x + radius, y);
+            ctx.closePath();
+        }
+
+        /**
+         * High-DPI 3D Sprite Label with `depthTest: false` so labels never clip
+         */
+        function create3DSpriteLabel(enText, viText, bgColor, borderColor, position, scaleX = 3.6, scaleY = 1.18) {
+            const spriteMat = new THREE.SpriteMaterial({ transparent: true, depthTest: false });
+            const sprite = new THREE.Sprite(spriteMat);
+            sprite.position.copy(position);
+            sprite.scale.set(scaleX, scaleY, 1);
+            sprite.renderOrder = 999;
+            scene.add(sprite);
+
+            const entry = { sprite, enText, viText, bgColor, borderColor };
+            spriteRegistry.push(entry);
+            renderSpriteTexture(entry);
+            return sprite;
+        }
+
+        function renderSpriteTexture(entry) {
+            const canvas = document.createElement('canvas');
+            canvas.width = 680;
+            canvas.height = 220;
+            const ctx = canvas.getContext('2d');
+
+            drawRoundRect(ctx, 12, 12, 656, 196, 36);
+            ctx.fillStyle = entry.bgColor;
+            ctx.fill();
+
+            ctx.lineWidth = 10;
+            ctx.strokeStyle = entry.borderColor;
+            ctx.stroke();
+
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+
+            if (state.showVietnamese && entry.viText) {
+                ctx.fillStyle = '#ffffff';
+                ctx.font = 'bold 33px system-ui, -apple-system, sans-serif';
+                ctx.fillText(entry.enText, 340, 82);
+
+                ctx.fillStyle = '#fef08a';
+                ctx.font = 'bold 26px system-ui, -apple-system, sans-serif';
+                ctx.fillText(entry.viText, 340, 146);
+            } else {
+                ctx.fillStyle = '#ffffff';
+                ctx.font = 'bold 37px system-ui, -apple-system, sans-serif';
+                ctx.fillText(entry.enText, 340, 110);
+            }
+
+            if (entry.sprite.material.map) {
+                entry.sprite.material.map.dispose();
+            }
+            const tex = new THREE.CanvasTexture(canvas);
+            tex.anisotropy = 4;
+            entry.sprite.material.map = tex;
+            entry.sprite.material.needsUpdate = true;
+        }
+
+        function update3DSpriteLabels() {
+            spriteRegistry.forEach(renderSpriteTexture);
+        }
+
+        function createCardMesh(lines, bgColor, borderColor, w = 2.6, h = 1.25) {
+            const canvas = document.createElement('canvas');
+            canvas.width = 512;
+            canvas.height = 256;
+            const ctx = canvas.getContext('2d');
+
+            drawRoundRect(ctx, 10, 10, 492, 236, 30);
+            ctx.fillStyle = bgColor;
+            ctx.fill();
+
+            ctx.lineWidth = 10;
+            ctx.strokeStyle = borderColor;
+            ctx.stroke();
+
+            lines.forEach((line, idx) => {
+                ctx.fillStyle = line.color || '#0f172a';
+                ctx.font = line.font || 'bold 34px system-ui, sans-serif';
+                ctx.textAlign = 'center';
+                ctx.textBaseline = 'middle';
+                const y = (256 / (lines.length + 1)) * (idx + 1);
+                ctx.fillText(line.text, 256, y);
+            });
+
+            const tex = new THREE.CanvasTexture(canvas);
+            tex.anisotropy = 4;
+            return new THREE.Mesh(
+                new THREE.PlaneGeometry(w, h),
+                new THREE.MeshBasicMaterial({ map: tex, transparent: true, side: THREE.DoubleSide })
+            );
+        }
+
+        function registerClickable(mesh, stationId) {
+            mesh.userData.stationId = stationId;
+            clickableMeshes.push(mesh);
+        }
+
+        function initThreeScene() {
+            const container = document.getElementById('canvas-container');
+            if (typeof THREE === 'undefined') {
+                container.innerHTML = '<div class="w-full h-full flex items-center justify-center p-6 text-center text-slate-600 font-bold">Three.js library failed to load. Please check your connection and reload.</div>';
+                return false;
+            }
+
+            scene = new THREE.Scene();
+            scene.background = new THREE.Color(0xe0f2fe);
+            scene.fog = new THREE.FogExp2(0xe0f2fe, 0.015);
+
+            camera = new THREE.PerspectiveCamera(45, container.clientWidth / container.clientHeight, 0.1, 100);
+            camera.position.set(...CAMERA_PRESETS.overview.pos);
+
+            renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
+            renderer.setSize(container.clientWidth, container.clientHeight);
+            renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+            renderer.shadowMap.enabled = true;
+            renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+            container.appendChild(renderer.domElement);
+
+            if (typeof THREE.OrbitControls === 'function') {
+                controls = new THREE.OrbitControls(camera, renderer.domElement);
+                controls.enableDamping = true;
+                controls.dampingFactor = 0.06;
+                controls.maxPolarAngle = Math.PI / 2 - 0.05;
+                controls.minDistance = 4.5;
+                controls.maxDistance = 28;
+                controls.target.set(...CAMERA_PRESETS.overview.look);
+                controls.addEventListener('start', () => { isCameraFlying = false; });
+            }
+
+            // Bright Academic Lighting
+            const hemiLight = new THREE.HemisphereLight(0xffffff, 0xbae6fd, 0.95);
+            hemiLight.position.set(0, 20, 0);
+            scene.add(hemiLight);
+
+            const dirLight = new THREE.DirectionalLight(0xffffff, 0.95);
+            dirLight.position.set(10, 18, 12);
+            dirLight.castShadow = true;
+            dirLight.shadow.mapSize.width = 2048;
+            dirLight.shadow.mapSize.height = 2048;
+            scene.add(dirLight);
+
+            // Graph-Paper Floor
+            const floor = new THREE.Mesh(
+                new THREE.CircleGeometry(24, 64),
+                new THREE.MeshStandardMaterial({ color: 0xf8fafc, roughness: 0.85 })
+            );
+            floor.rotation.x = -Math.PI / 2;
+            floor.receiveShadow = true;
+            scene.add(floor);
+
+            const gridHelper = new THREE.GridHelper(32, 32, 0x93c5fd, 0xe2e8f0);
+            gridHelper.position.y = 0.01;
+            scene.add(gridHelper);
+
+            // Build Central Glowing √ Core + 4 Learning Stations
+            buildCentralRadicalCore();
+            buildStation1_FactorPortal();
+            buildStation2_RationaliseBridge();
+            buildStation3_SimplifyPrisms();
+            buildStation4_ConjugateCrystals();
+
+            // Raycasting
+            raycaster = new THREE.Raycaster();
+            mouse = new THREE.Vector2();
+
+            let downPos = { x: 0, y: 0 };
+            renderer.domElement.addEventListener('pointerdown', e => {
+                downPos = { x: e.clientX, y: e.clientY };
+            });
+
+            renderer.domElement.addEventListener('pointerup', e => {
+                if (Math.hypot(e.clientX - downPos.x, e.clientY - downPos.y) < 6) {
+                    const rect = renderer.domElement.getBoundingClientRect();
+                    mouse.x = ((e.clientX - rect.left) / rect.width) * 2 - 1;
+                    mouse.y = -((e.clientY - rect.top) / rect.height) * 2 + 1;
+                    raycaster.setFromCamera(mouse, camera);
+                    const hits = raycaster.intersectObjects(clickableMeshes, false);
+                    if (hits.length > 0 && hits[0].object.userData.stationId) {
+                        focusStation(hits[0].object.userData.stationId);
+                    }
+                }
+            });
+
+            renderer.domElement.addEventListener('pointermove', e => {
+                const rect = renderer.domElement.getBoundingClientRect();
+                mouse.x = ((e.clientX - rect.left) / rect.width) * 2 - 1;
+                mouse.y = -((e.clientY - rect.top) / rect.height) * 2 + 1;
+                raycaster.setFromCamera(mouse, camera);
+                const hits = raycaster.intersectObjects(clickableMeshes, false);
+                renderer.domElement.style.cursor = hits.length > 0 ? 'pointer' : 'grab';
+            });
+
+            // Responsive ResizeObserver
+            const handleResize = () => {
+                if (!renderer || !camera || !container) return;
+                const w = container.clientWidth;
+                const h = container.clientHeight;
+                if (w > 0 && h > 0) {
+                    camera.aspect = w / h;
+                    camera.updateProjectionMatrix();
+                    renderer.setSize(w, h);
+                }
+            };
+            window.addEventListener('resize', handleResize);
+            if (typeof ResizeObserver === 'function') {
+                new ResizeObserver(handleResize).observe(container);
+            }
+
+            return true;
+        }
+
+        // -------------------------------------------------------------------------
+        // CENTRAL GLOWING √ (RADICAL) CORE PEDESTAL
+        // -------------------------------------------------------------------------
+        function buildCentralRadicalCore() {
+            const g = new THREE.Group();
+            g.position.set(0, 0, 0.7);
+            scene.add(g);
+
+            const pedestal = new THREE.Mesh(
+                new THREE.CylinderGeometry(1.4, 1.65, 0.35, 36),
+                new THREE.MeshStandardMaterial({ color: 0xe0e7ff, roughness: 0.5 })
+            );
+            pedestal.position.y = 0.175;
+            pedestal.receiveShadow = true;
+            g.add(pedestal);
+            registerClickable(pedestal, 'overview');
+
+            coreSpinGroup = new THREE.Group();
+            coreSpinGroup.position.set(0, 1.35, 0);
+            g.add(coreSpinGroup);
+
+            const ring = new THREE.Mesh(
+                new THREE.TorusGeometry(0.85, 0.08, 16, 40),
+                new THREE.MeshStandardMaterial({ color: 0x4f46e5, emissive: 0x4338ca, emissiveIntensity: 0.45 })
+            );
+            coreSpinGroup.add(ring);
+
+            const radicalSign = createCardMesh([
+                { text: '√(a²b) = |a|√b', color: '#312e81', font: 'bold 42px monospace' },
+                { text: 'LESSON 9 CORE', color: '#4f46e5', font: 'bold 26px sans-serif' }
+            ], '#ffffff', '#6366f1', 1.75, 0.9);
+            g.add(radicalSign);
+            radicalSign.position.set(0, 1.35, 0);
+            registerClickable(radicalSign, 'overview');
+        }
+
+        // -------------------------------------------------------------------------
+        // STATION 1 (ORANGE/AMBER): TAKING A FACTOR OUT / INTO THE ROOT SIGN
+        // -------------------------------------------------------------------------
+        function buildStation1_FactorPortal() {
+            const g = new THREE.Group();
+            g.position.set(0, 0, -3.2);
+            scene.add(g);
+
+            const base = new THREE.Mesh(
+                new THREE.CylinderGeometry(3.6, 3.9, 0.35, 36),
+                new THREE.MeshStandardMaterial({ color: 0xffedd5, roughness: 0.6 })
+            );
+            base.position.y = 0.175;
+            base.receiveShadow = true;
+            g.add(base);
+            registerClickable(base, 'factor');
+
+            // 3D Radical Gate Arch (Orange/Amber)
+            const gateMat = new THREE.MeshStandardMaterial({ color: 0xf97316, roughness: 0.3, metalness: 0.2 });
+            const leftPost = new THREE.Mesh(new THREE.BoxGeometry(0.32, 2.3, 0.45), gateMat);
+            leftPost.position.set(-1.1, 1.45, 0);
+            const topBeam = new THREE.Mesh(new THREE.BoxGeometry(2.8, 0.3, 0.45), gateMat);
+            topBeam.position.set(0.15, 2.55, 0);
+            const diagArm = new THREE.Mesh(new THREE.BoxGeometry(0.28, 1.1, 0.42), gateMat);
+            diagArm.position.set(-1.45, 0.9, 0);
+            diagArm.rotation.z = Math.PI / 5;
+            g.add(leftPost, topBeam, diagArm);
+            registerClickable(topBeam, 'factor');
+
+            // Animated Cubic Blocks: Factor |a| moving out/in and radicand b inside
+            factorOuterCube = new THREE.Mesh(
+                new THREE.BoxGeometry(0.75, 0.75, 0.75),
+                new THREE.MeshStandardMaterial({ color: 0xf59e0b, emissive: 0xd97706, emissiveIntensity: 0.25 })
+            );
+            factorOuterCube.position.set(-2.1, 1.2, 0.5);
+            factorOuterCube.castShadow = true;
+            g.add(factorOuterCube);
+            registerClickable(factorOuterCube, 'factor');
+
+            factorInnerCube = new THREE.Mesh(
+                new THREE.BoxGeometry(0.85, 0.85, 0.85),
+                new THREE.MeshStandardMaterial({ color: 0x0284c7, roughness: 0.3 })
+            );
+            factorInnerCube.position.set(0.2, 1.2, 0);
+            factorInnerCube.castShadow = true;
+            g.add(factorInnerCube);
+            registerClickable(factorInnerCube, 'factor');
+
+            // Minus Sign Indicator Bar when a < 0
+            factorMinusSignMesh = new THREE.Mesh(
+                new THREE.BoxGeometry(0.55, 0.14, 0.14),
+                new THREE.MeshStandardMaterial({ color: 0xe11d48, emissive: 0xbe123c, emissiveIntensity: 0.5 })
+            );
+            factorMinusSignMesh.position.set(-2.75, 1.2, 0.5);
+            g.add(factorMinusSignMesh);
+
+            const signBoard = createCardMesh([
+                { text: '√(a²b) = |a|√b  (b ≥ 0)', color: '#9a3412', font: 'bold 34px monospace' },
+                { text: '√45 = 3√5  |  5√2 = √50', color: '#0f172a', font: 'bold 28px monospace' }
+            ], '#fff7ed', '#f97316', 3.3, 1.25);
+            signBoard.position.set(0, 3.45, -0.3);
+            g.add(signBoard);
+            registerClickable(signBoard, 'factor');
+
+            create3DSpriteLabel(
+                '1. Taking a Factor Out / Into the Root',
+                'Đưa thừa số ra ngoài / vào trong dấu căn',
+                '#ea580c',
+                '#ffffff',
+                new THREE.Vector3(0, 4.55, -3.2),
+                3.9,
+                1.2
+            );
+        }
+
+        // -------------------------------------------------------------------------
+        // STATION 2 (SKY BLUE): CLEARING FRACTIONS & RATIONALISING DENOMINATORS
+        // -------------------------------------------------------------------------
+        function buildStation2_RationaliseBridge() {
+            const g = new THREE.Group();
+            g.position.set(-6.5, 0, 0.6);
+            scene.add(g);
+
+            const base = new THREE.Mesh(
+                new THREE.CylinderGeometry(2.9, 3.2, 0.32, 36),
+                new THREE.MeshStandardMaterial({ color: 0xe0f2fe, roughness: 0.6 })
+            );
+            base.position.y = 0.16;
+            base.receiveShadow = true;
+            g.add(base);
+            registerClickable(base, 'rationalise');
+
+            // Two-tier Fraction Bridge (Numerator Upper Deck + Denominator Lower Deck)
+            const lowerDeck = new THREE.Mesh(
+                new THREE.BoxGeometry(2.6, 0.25, 1.3),
+                new THREE.MeshStandardMaterial({ color: 0x0369a1 })
+            );
+            lowerDeck.position.set(0, 0.75, 0);
+
+            const fractionBar = new THREE.Mesh(
+                new THREE.BoxGeometry(3.2, 0.16, 1.4),
+                new THREE.MeshStandardMaterial({ color: 0xf59e0b, metalness: 0.4 })
+            );
+            fractionBar.position.set(0, 1.55, 0);
+
+            const upperDeck = new THREE.Mesh(
+                new THREE.BoxGeometry(2.6, 0.25, 1.3),
+                new THREE.MeshStandardMaterial({ color: 0x0284c7 })
+            );
+            upperDeck.position.set(0, 2.35, 0);
+            g.add(lowerDeck, fractionBar, upperDeck);
+            registerClickable(fractionBar, 'rationalise');
+
+            // Animated Radical Cube lifting from Denominator to Numerator
+            rationalLiftCube = new THREE.Mesh(
+                new THREE.OctahedronGeometry(0.45, 0),
+                new THREE.MeshStandardMaterial({ color: 0x38bdf8, emissive: 0x0284c7, emissiveIntensity: 0.45 })
+            );
+            rationalLiftCube.position.set(1.2, 1.55, 0.65);
+            g.add(rationalLiftCube);
+            registerClickable(rationalLiftCube, 'rationalise');
+
+            const card = createCardMesh([
+                { text: '√(A/B) = √(AB)/B', color: '#0369a1', font: 'bold 36px monospace' },
+                { text: 'A/√B = A√B/B  (B > 0)', color: '#0f172a', font: 'bold 30px monospace' }
+            ], '#f0f9ff', '#0284c7', 3.1, 1.35);
+            card.position.set(0, 3.25, -0.35);
+            card.rotation.y = Math.PI / 6;
+            g.add(card);
+            registerClickable(card, 'rationalise');
+
+            create3DSpriteLabel(
+                '2. Clear Fractions & Rationalise',
+                'Khử mẫu & Trục căn thức ở mẫu',
+                '#0284c7',
+                '#ffffff',
+                new THREE.Vector3(-6.5, 4.35, 0.6),
+                3.7,
+                1.2
+            );
+        }
+
+        // -------------------------------------------------------------------------
+        // STATION 3 (EMERALD GREEN): SIMPLIFYING SQUARE ROOT EXPRESSIONS
+        // -------------------------------------------------------------------------
+        function buildStation3_SimplifyPrisms() {
+            const g = new THREE.Group();
+            g.position.set(6.5, 0, 0.6);
+            scene.add(g);
+
+            const base = new THREE.Mesh(
+                new THREE.CylinderGeometry(2.9, 3.2, 0.32, 36),
+                new THREE.MeshStandardMaterial({ color: 0xd1fae5, roughness: 0.6 })
+            );
+            base.position.y = 0.16;
+            base.receiveShadow = true;
+            g.add(base);
+            registerClickable(base, 'simplify');
+
+            // Interlocking Like-Radical Prisms (2√3 and -5√3 -> -3√3)
+            simplifyPrismA = new THREE.Mesh(
+                new THREE.CylinderGeometry(0.55, 0.55, 1.1, 6),
+                new THREE.MeshStandardMaterial({ color: 0x10b981, roughness: 0.3 })
+            );
+            simplifyPrismA.position.set(-0.95, 1.1, 0.3);
+            simplifyPrismA.castShadow = true;
+
+            simplifyPrismB = new THREE.Mesh(
+                new THREE.CylinderGeometry(0.55, 0.55, 1.5, 6),
+                new THREE.MeshStandardMaterial({ color: 0x059669, roughness: 0.3 })
+            );
+            simplifyPrismB.position.set(0.95, 1.3, 0.3);
+            simplifyPrismB.castShadow = true;
+
+            simplifyResultPrism = new THREE.Mesh(
+                new THREE.CylinderGeometry(0.65, 0.65, 1.25, 6),
+                new THREE.MeshStandardMaterial({ color: 0x34d399, emissive: 0x059669, emissiveIntensity: 0.3 })
+            );
+            simplifyResultPrism.position.set(0, 2.25, -0.2);
+            g.add(simplifyPrismA, simplifyPrismB, simplifyResultPrism);
+            registerClickable(simplifyResultPrism, 'simplify');
+
+            const card = createCardMesh([
+                { text: 'SIMPLIFY RADICALS', color: '#047857', font: 'bold 34px sans-serif' },
+                { text: '2√3 − √75 = −3√3', color: '#0f172a', font: 'bold 32px monospace' }
+            ], '#ecfdf5', '#10b981', 3.1, 1.35);
+            card.position.set(0, 3.35, -0.4);
+            card.rotation.y = -Math.PI / 6;
+            g.add(card);
+            registerClickable(card, 'simplify');
+
+            create3DSpriteLabel(
+                '3. Simplify Square Root Expressions',
+                'Rút gọn biểu thức chứa căn thức bậc hai',
+                '#059669',
+                '#ffffff',
+                new THREE.Vector3(6.5, 4.4, 0.6),
+                3.8,
+                1.2
+            );
+        }
+
+        // -------------------------------------------------------------------------
+        // STATION 4 (PURPLE/INDIGO): CONJUGATE PAIRS & KEY NOTES
+        // -------------------------------------------------------------------------
+        function buildStation4_ConjugateCrystals() {
+            const g = new THREE.Group();
+            g.position.set(0, 0, 4.6);
+            scene.add(g);
+
+            const base = new THREE.Mesh(
+                new THREE.CylinderGeometry(2.7, 3.0, 0.3, 36),
+                new THREE.MeshStandardMaterial({ color: 0xf3e8ff, roughness: 0.6 })
+            );
+            base.position.y = 0.15;
+            base.receiveShadow = true;
+            g.add(base);
+            registerClickable(base, 'conjugate');
+
+            // Twin Mirrored Crystals (√A - √B) and (√A + √B)
+            const crystalGeo = new THREE.ConeGeometry(0.55, 1.45, 6);
+            conjCrystalLeft = new THREE.Mesh(
+                crystalGeo,
+                new THREE.MeshStandardMaterial({ color: 0x8b5cf6, emissive: 0x6d28d9, emissiveIntensity: 0.3, roughness: 0.2 })
+            );
+            conjCrystalLeft.position.set(-1.1, 1.25, 0.25);
+            conjCrystalLeft.rotation.z = -Math.PI / 8;
+            conjCrystalLeft.castShadow = true;
+
+            conjCrystalRight = new THREE.Mesh(
+                crystalGeo,
+                new THREE.MeshStandardMaterial({ color: 0x6366f1, emissive: 0x4338ca, emissiveIntensity: 0.3, roughness: 0.2 })
+            );
+            conjCrystalRight.position.set(1.1, 1.25, 0.25);
+            conjCrystalRight.rotation.z = Math.PI / 8;
+            conjCrystalRight.castShadow = true;
+
+            // Central Fused Rational Block (A - B)
+            conjFusedCore = new THREE.Mesh(
+                new THREE.DodecahedronGeometry(0.58, 0),
+                new THREE.MeshStandardMaterial({ color: 0xf59e0b, emissive: 0xd97706, emissiveIntensity: 0.4, roughness: 0.2 })
+            );
+            conjFusedCore.position.set(0, 1.55, 0.25);
+            g.add(conjCrystalLeft, conjCrystalRight, conjFusedCore);
+            registerClickable(conjFusedCore, 'conjugate');
+
+            const card = createCardMesh([
+                { text: '(√A − √B)(√A + √B) = A − B', color: '#581c87', font: 'bold 30px monospace' },
+                { text: 'A ≥ 0, B ≥ 0, A ≠ B', color: '#4338ca', font: 'bold 28px monospace' }
+            ], '#faf5ff', '#9333ea', 3.4, 1.25);
+            card.position.set(0, 2.85, -0.35);
+            g.add(card);
+            registerClickable(card, 'conjugate');
+
+            create3DSpriteLabel(
+                '4. Conjugate Pairs & Key Notes',
+                'Biểu thức liên hợp: (√A − √B)(√A + √B) = A − B',
+                '#7e22ce',
+                '#ffffff',
+                new THREE.Vector3(0, 3.85, 4.6),
+                4.0,
+                1.2
+            );
+        }
+
+        // =========================================================================
+        // 5. CAMERA FOCUS & REAL-TIME ANIMATION LOOP
+        // =========================================================================
+        function focusStation(stationId, triggerAudio = true) {
+            state.activeStation = stationId;
+
+            document.querySelectorAll('.nav-btn').forEach(btn => {
+                if (btn.dataset.nav === stationId) {
+                    btn.className = 'nav-btn px-3 py-1.5 rounded-xl text-xs font-bold whitespace-nowrap transition bg-slate-900 text-white';
+                } else {
+                    btn.className = 'nav-btn px-3 py-1.5 rounded-xl text-xs font-bold whitespace-nowrap transition text-slate-700 hover:bg-slate-100';
+                }
+            });
+
+            const preset = CAMERA_PRESETS[stationId] || CAMERA_PRESETS.overview;
+            cameraTargetPos.set(...preset.pos);
+            controlsTargetLook.set(...preset.look);
+            isCameraFlying = true;
+
+            if (triggerAudio) {
+                if (state.activeTab === 'vocab') switchTab('mindmap');
+                else renderPanel();
+
+                const st = LESSON9_DATA.stations[stationId];
+                if (state.autoSpeak && st && st.speechEn) {
+                    speakEnglish(st.speechEn);
+                }
+            }
+        }
+
+        const clock = new THREE.Clock();
+
+        function animate() {
+            if (!renderer || !scene || !camera) return;
+            requestAnimationFrame(animate);
+            const elapsed = clock.getElapsedTime();
+
+            if (isCameraFlying) {
+                camera.position.lerp(cameraTargetPos, 0.06);
+                if (controls) controls.target.lerp(controlsTargetLook, 0.06);
+                if (camera.position.distanceTo(cameraTargetPos) < 0.05) {
+                    isCameraFlying = false;
+                }
+            }
+            if (controls) controls.update();
+            else camera.lookAt(controlsTargetLook);
+
+            // Central Core gentle rotation
+            if (coreSpinGroup) {
+                coreSpinGroup.rotation.y = elapsed * 0.6;
+            }
+
+            // Station 1: Factor cube moves OUT of or INTO the √ portal based on lab state
+            if (factorOuterCube && factorInnerCube && factorMinusSignMesh) {
+                const cycle = (Math.sin(elapsed * 2.2) + 1) * 0.5; // 0 to 1
+                const targetX = state.factorDir === 'out'
+                    ? THREE.MathUtils.lerp(0.1, -2.15, cycle)
+                    : THREE.MathUtils.lerp(-2.15, 0.1, cycle);
+                factorOuterCube.position.x = targetX;
+                factorOuterCube.rotation.y = elapsed * 1.2;
+                factorInnerCube.rotation.y = -elapsed * 0.8;
+
+                factorMinusSignMesh.visible = state.factorA < 0;
+                factorMinusSignMesh.position.x = targetX - 0.72;
+            }
+
+            // Station 2: Rationalising cube lifts smoothly from denominator to numerator
+            if (rationalLiftCube) {
+                rationalLiftCube.position.y = 1.55 + Math.sin(elapsed * 2.4) * 0.75;
+                rationalLiftCube.rotation.y = elapsed * 1.5;
+            }
+
+            // Station 3: Like-radical prisms gently oscillate
+            if (simplifyPrismA && simplifyPrismB && simplifyResultPrism) {
+                simplifyPrismA.position.y = 1.1 + Math.sin(elapsed * 2) * 0.08;
+                simplifyPrismB.position.y = 1.3 + Math.cos(elapsed * 2) * 0.08;
+                simplifyResultPrism.rotation.y = elapsed * 0.7;
+            }
+
+            // Station 4: Twin Conjugate Crystals pulse toward central fused core (A - B)
+            if (conjCrystalLeft && conjCrystalRight && conjFusedCore) {
+                const pulse = Math.sin(elapsed * 2.5) * 0.22;
+                conjCrystalLeft.position.x = -1.1 + pulse;
+                conjCrystalRight.position.x = 1.1 - pulse;
+                conjFusedCore.rotation.y = elapsed * 1.1;
+                conjFusedCore.scale.setScalar(1 + Math.max(0, pulse) * 0.45);
+            }
+
+            renderer.render(scene, camera);
+        }
+
+        window.onload = function () {
+            initEnglishVoices();
+            const ok = initThreeScene();
+            renderPanel();
+            if (ok) animate();
+        };
+    </script>
+</body>
+</html>
